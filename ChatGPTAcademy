@@ -1,0 +1,26 @@
+import streamlit as st
+from openai import OpenAI
+
+client = OpenAI(api_key="YOUR_API_KEY")
+
+st.title("OpenAI Academy SMB GPT Assistant")
+user_question = st.text_input("Ask a question about OpenAI Academy for SMBs:")
+
+if st.button("Get Answer"):
+    prompt = f"""
+    You are the OpenAI Academy SMB Assistant.
+    Reference Data:
+    {YOUR_QA_DATASET}
+   
+    Instructions:
+    Answer concisely and suggest related topics.
+   
+    User Question: {user_question}
+    Answer:
+    """
+    response = client.chat.completions.create(
+        model="gpt-5-mini",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.5
+    )
+    st.write(response.choices[0].message["content"])
